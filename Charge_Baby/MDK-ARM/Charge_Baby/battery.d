@@ -1,5 +1,6 @@
 charge_baby\battery.o: ..\Application\battery.c
 charge_baby\battery.o: ..\Application\battery.h
+charge_baby\battery.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 charge_baby\battery.o: ../Core/Inc/main.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
 charge_baby\battery.o: ../Core/Inc/stm32f1xx_hal_conf.h
@@ -8,7 +9,6 @@ charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h
 charge_baby\battery.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
 charge_baby\battery.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h
 charge_baby\battery.o: ../Drivers/CMSIS/Include/core_cm3.h
-charge_baby\battery.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 charge_baby\battery.o: ../Drivers/CMSIS/Include/cmsis_version.h
 charge_baby\battery.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 charge_baby\battery.o: ../Drivers/CMSIS/Include/cmsis_armcc.h

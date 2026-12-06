@@ -55,11 +55,11 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(POWER_KEY_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : CHARGING_STATE_Pin */
-  GPIO_InitStruct.Pin = CHARGING_STATE_Pin;
+  /*Configure GPIO pins : CHARGING_STATE_Pin load_state_Pin */
+  GPIO_InitStruct.Pin = CHARGING_STATE_Pin|load_state_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(CHARGING_STATE_GPIO_Port, &GPIO_InitStruct);
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
 }
 

@@ -61,6 +61,8 @@ void Error_Handler(void);
 #define POWER_KEY_GPIO_Port GPIOB
 #define CHARGING_STATE_Pin GPIO_PIN_13
 #define CHARGING_STATE_GPIO_Port GPIOB
+#define load_state_Pin GPIO_PIN_14
+#define load_state_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

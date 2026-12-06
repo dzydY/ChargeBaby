@@ -125,11 +125,41 @@ int main(void)
 		//LED_Set_PWM(2,0);
 		//LED_Set_PWM(3,375);
 		//LED_Set_PWM(4,100);
-		Battery_Read_Charging_State();
-		Battery_Simulate();
+		
+		// 1. 读取充电检测引脚 PB13
+    Battery_Read_Charging_State();
+
+    // 2. 读取负载检测引脚 PB14
+    Battery_Read_Load_State();
+		
+		
 		//printf("Battery: %d \r\n",Battery_Get_Percent());
+		Battery_State_t state = Battery_Get_State();
 		uint8_t percent = Battery_Get_Percent();
-		LED_Display_Battery(percent);
+		printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
+       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
+       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
+       state,
+       percent);
+		Battery_Simulate();
+    switch (state)
+    {
+        case BATTERY_CHARGING:
+            LED_Display_Battery(percent);
+            break;
+
+        case BATTERY_DISCHARGING:
+            LED_Display_Battery(percent);
+            break;
+
+        case BATTERY_STANDBY:
+					LED_Display_Battery(percent);
+            // 暂时不处理，后续实现呼吸灯
+            break;
+
+        default:
+            break;
+    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

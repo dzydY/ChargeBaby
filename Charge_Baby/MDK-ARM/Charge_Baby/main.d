@@ -34,7 +34,7 @@ charge_baby\main.o: ../Core/Inc/adc.h
 charge_baby\main.o: ../Core/Inc/tim.h
 charge_baby\main.o: ../Core/Inc/usart.h
 charge_baby\main.o: ../Core/Inc/gpio.h
-charge_baby\main.o: ..\Application\battery.h
+charge_baby\main.o: ../Application/battery.h
 charge_baby\main.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdio.h
-charge_baby\main.o: ..\Hardware\bsp_pwm.h
-charge_baby\main.o: ..\Application\led_display.h
+charge_baby\main.o: ../Hardware/bsp_pwm.h
+charge_baby\main.o: ../Application/led_display.h
