@@ -142,6 +142,7 @@ int main(void)
         display_enabled = !display_enabled;
     }
 
+
 		// 按键切换显示状态
 		if (PowerKey_Scan())
 		{
@@ -153,27 +154,46 @@ int main(void)
 		{
 				Battery_State_t state = Battery_Get_State();
 				uint8_t percent = Battery_Get_Percent();
-
+			
+			  printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
+           HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
+           HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
+           state,
+           percent);
 				switch (state)
 				{
 						case BATTERY_CHARGING:
+
+								// 充电：正常显示电量，优先级最高
 								LED_Display_Battery(percent);
 								break;
 
 						case BATTERY_DISCHARGING:
-								LED_Display_Battery(percent);
+
+								// 放电：低于20%闪烁
+								if (percent < 20)
+								{
+										LED_Low_Battery_Blink(percent);
+								}
+								else
+								{
+										LED_Display_Battery(percent);
+								}
 								break;
 
 						case BATTERY_STANDBY:
+
+								// 待机：呼吸灯
 								LED_Breathing();
 								break;
-
+		
 						default:
 								break;
 				}
 		}
 		else
 		{
+				// 软件关机：全部LED熄灭
 				for (uint8_t i = 0; i < 5; i++)
 				{
 						LED_Set_PWM(i, 0);

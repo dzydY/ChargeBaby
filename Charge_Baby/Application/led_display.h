@@ -4,4 +4,5 @@
 #include "main.h"
 void LED_Display_Battery(uint8_t percent);
 void LED_Breathing(void);
+void LED_Low_Battery_Blink(uint8_t percent);
 #endif
