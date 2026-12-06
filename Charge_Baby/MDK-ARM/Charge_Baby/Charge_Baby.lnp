@@ -27,6 +27,7 @@
 "charge_baby\battery.o"
 "charge_baby\led_display.o"
 "charge_baby\bsp_pwm.o"
+"charge_baby\key.o"
 --library_type=microlib --strict --scatter "Charge_Baby\Charge_Baby.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

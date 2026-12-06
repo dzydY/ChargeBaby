@@ -30,3 +30,39 @@ void LED_Display_Battery(uint8_t percent)
         }
     }
 }
+void LED_Breathing(void)
+{
+    static uint16_t pwm = 0;
+    static uint8_t direction = 1;
+    static uint32_t tick = 0;
+
+    if (HAL_GetTick() - tick >= 10)
+    {
+        tick = HAL_GetTick();
+
+        if (direction == 1)
+        {
+            pwm += 5;
+
+            if (pwm >= 500)
+            {
+                pwm = 500;
+                direction = 0;
+            }
+        }
+        else
+        {
+            pwm -= 5;
+
+            if (pwm == 0)
+            {
+                direction = 1;
+            }
+        }
+
+        for (uint8_t i = 0; i < 5; i++)
+        {
+            LED_Set_PWM(i, pwm);
+        }
+    }
+}

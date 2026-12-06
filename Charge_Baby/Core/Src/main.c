@@ -29,6 +29,7 @@
 #include <stdio.h>
 #include "bsp_pwm.h"
 #include "led_display.h"
+#include "key.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -113,7 +114,9 @@ int main(void)
 	//启动TIM3 一路PWM
 	HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1);
 	
-		Battery_Init();
+	Battery_Init();
+		
+	uint8_t display_enabled = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -126,40 +129,66 @@ int main(void)
 		//LED_Set_PWM(3,375);
 		//LED_Set_PWM(4,100);
 		
-		// 1. 读取充电检测引脚 PB13
+		// 1. 读取充电和负载状态
     Battery_Read_Charging_State();
-
-    // 2. 读取负载检测引脚 PB14
     Battery_Read_Load_State();
-		
-		
-		//printf("Battery: %d \r\n",Battery_Get_Percent());
-		Battery_State_t state = Battery_Get_State();
-		uint8_t percent = Battery_Get_Percent();
-		printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
-       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
-       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
-       state,
-       percent);
-		Battery_Simulate();
-    switch (state)
+
+    // 2. 模拟电量变化
+    Battery_Simulate();
+
+    // 3. 检测按键
+    if (PowerKey_Scan())
     {
-        case BATTERY_CHARGING:
-            LED_Display_Battery(percent);
-            break;
-
-        case BATTERY_DISCHARGING:
-            LED_Display_Battery(percent);
-            break;
-
-        case BATTERY_STANDBY:
-					LED_Display_Battery(percent);
-            // 暂时不处理，后续实现呼吸灯
-            break;
-
-        default:
-            break;
+        display_enabled = !display_enabled;
     }
+
+		// 按键切换显示状态
+		if (PowerKey_Scan())
+		{
+				display_enabled = !display_enabled;
+		}
+
+		// 根据显示开关决定是否显示
+		if (display_enabled)
+		{
+				Battery_State_t state = Battery_Get_State();
+				uint8_t percent = Battery_Get_Percent();
+
+				switch (state)
+				{
+						case BATTERY_CHARGING:
+								LED_Display_Battery(percent);
+								break;
+
+						case BATTERY_DISCHARGING:
+								LED_Display_Battery(percent);
+								break;
+
+						case BATTERY_STANDBY:
+								LED_Breathing();
+								break;
+
+						default:
+								break;
+				}
+		}
+		else
+		{
+				for (uint8_t i = 0; i < 5; i++)
+				{
+						LED_Set_PWM(i, 0);
+				}
+		}
+
+//			printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
+//       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
+//       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
+//       state,
+//       percent);
+//if (PowerKey_Scan() == 1)
+//{
+//    printf("Power Key Pressed!\r\n");
+//}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
