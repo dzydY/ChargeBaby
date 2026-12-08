@@ -123,13 +123,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-		//LED_Set_PWM(0,500);
-		//LED_Set_PWM(1,250);
-		//LED_Set_PWM(2,0);
-		//LED_Set_PWM(3,375);
-		//LED_Set_PWM(4,100);
-		
-		// 1. 读取充电和负载状态
+	
+	// 1. 读取充电和负载状态
     Battery_Read_Charging_State();
     Battery_Read_Load_State();
 
@@ -142,64 +137,57 @@ int main(void)
         display_enabled = !display_enabled;
     }
 
-
 		// 按键切换显示状态
 		if (PowerKey_Scan())
 		{
-				display_enabled = !display_enabled;
+			display_enabled = !display_enabled;
 		}
 
 		// 根据显示开关决定是否显示
 		if (display_enabled)
-		{
-				Battery_State_t state = Battery_Get_State();
-				uint8_t percent = Battery_Get_Percent();
+		{	      
+			BSP_PWM_StartAll();  // 开机：恢复 PWM
+			Battery_State_t state = Battery_Get_State();
+			uint8_t percent = Battery_Get_Percent();
 			
-			  printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
-           HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
-           HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
-           state,
-           percent);
-				switch (state)
+			printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
+							HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
+							HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),
+							state,
+							percent);
+			switch(state)
+			{
+				case BATTERY_CHARGING:			
+				// 充电：正常显示电量，优先级最高
+				LED_Display_Battery(percent);
+				break;
+				
+				case BATTERY_DISCHARGING:
+				// 放电：低于20%闪烁
+				if (percent < 20)
 				{
-						case BATTERY_CHARGING:
+					LED_Low_Battery_Blink(percent);
+				}
+				else
+				{
+					LED_Display_Battery(percent);
+				}
+				break;
 
-								// 充电：正常显示电量，优先级最高
-								LED_Display_Battery(percent);
-								break;
-
-						case BATTERY_DISCHARGING:
-
-								// 放电：低于20%闪烁
-								if (percent < 20)
-								{
-										LED_Low_Battery_Blink(percent);
-								}
-								else
-								{
-										LED_Display_Battery(percent);
-								}
-								break;
-
-						case BATTERY_STANDBY:
-
-								// 待机：呼吸灯
-								LED_Breathing();
-								break;
+				case BATTERY_STANDBY:
+				// 待机：呼吸灯
+				LED_Breathing();
+				break;
 		
-						default:
-								break;
-				}
+				default:
+				break;
+			}
 		}
-		else
-		{
-				// 软件关机：全部LED熄灭
-				for (uint8_t i = 0; i < 5; i++)
+				else
 				{
-						LED_Set_PWM(i, 0);
+					// 软件关机：全部LED熄灭
+					 BSP_PWM_StopAll();
 				}
-		}
-
 //			printf("PB13:%d PB14:%d State:%d Battery:%d\r\n",
 //       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_13),
 //       HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_14),

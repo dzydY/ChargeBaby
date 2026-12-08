@@ -2,7 +2,7 @@ charge_baby\system_stm32f1xx.o: ../Core/Src/system_stm32f1xx.c
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Include/core_cm3.h
-charge_baby\system_stm32f1xx.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+charge_baby\system_stm32f1xx.o: D:\DZYapp\Work\Keil 5 APP\ARM\ARMCC\Bin\..\include\stdint.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Include/cmsis_version.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -13,7 +13,7 @@ charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ha
 charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h
 charge_baby\system_stm32f1xx.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h
 charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-charge_baby\system_stm32f1xx.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+charge_baby\system_stm32f1xx.o: D:\DZYapp\Work\Keil 5 APP\ARM\ARMCC\Bin\..\include\stddef.h
 charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
 charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
 charge_baby\system_stm32f1xx.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h

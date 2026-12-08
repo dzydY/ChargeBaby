@@ -1,6 +1,6 @@
 charge_baby\battery.o: ..\Application\battery.c
 charge_baby\battery.o: ..\Application\battery.h
-charge_baby\battery.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+charge_baby\battery.o: D:\DZYapp\Work\Keil 5 APP\ARM\ARMCC\Bin\..\include\stdint.h
 charge_baby\battery.o: ../Core/Inc/main.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
 charge_baby\battery.o: ../Core/Inc/stm32f1xx_hal_conf.h
@@ -15,7 +15,7 @@ charge_baby\battery.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
 charge_baby\battery.o: ../Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-charge_baby\battery.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+charge_baby\battery.o: D:\DZYapp\Work\Keil 5 APP\ARM\ARMCC\Bin\..\include\stddef.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h
 charge_baby\battery.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h
